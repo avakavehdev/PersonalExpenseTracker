@@ -1,0 +1,116 @@
+﻿.income-source-page {
+    padding: 24px;
+    font-family: "Segoe UI", sans-serif;
+    color: #172b4d;
+}
+
+.income-source-card {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 252px;
+    margin-inline: auto;
+    overflow: hidden;
+    border: 1px solid #d7e1ec;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 2px 18px rgb(30 58 138 / 8%);
+}
+
+    .income-source-card::before {
+        display: block;
+        height: 4px;
+        background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+        content: "";
+    }
+
+.income-source-content {
+    padding: 22px 26px 24px;
+}
+
+.income-source-title {
+    margin: 0 0 20px;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.income-source-field {
+    margin-bottom: 10px;
+}
+
+    .income-source-field label {
+        display: block;
+        margin-bottom: 5px;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+.income-source-card ::deep .income-source-input {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 38px;
+    padding: 8px 10px;
+    border: 1px solid #d7e1ec;
+    border-radius: 10px;
+    background: #fff;
+    color: inherit;
+    font: inherit;
+}
+
+    .income-source-card ::deep .income-source-input:focus {
+        outline: 2px solid #93b4ff;
+        outline-offset: 1px;
+    }
+
+.income-source-sort {
+    max-width: 140px;
+}
+
+.income-source-active {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 5px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.income-source-card ::deep .income-source-checkbox {
+    margin: 0;
+    accent-color: #2563eb;
+}
+
+.income-source-status {
+    margin: 12px 2px 0;
+    color: #dc2626;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.income-source-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 40px;
+}
+
+    .income-source-actions button {
+        min-height: 36px;
+        border: 1px solid #2563eb;
+        border-radius: 10px;
+        font: inherit;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+.income-source-cancel {
+    min-width: 60px;
+    background: #fff;
+    color: #2563eb;
+}
+
+.income-source-save {
+    min-width: 80px;
+    background: #2563eb;
+    color: #fff;
+}

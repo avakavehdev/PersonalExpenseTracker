@@ -1,0 +1,199 @@
+﻿@page "/"
+@using PET_Data.DataTransferObjects
+@using PET_Data.Models
+@inject NavigationManager Navi
+
+<PageTitle>Personal Expense Tracker</PageTitle>
+
+<div class="pet-page">
+    <div class="month-navigation">
+        @* Store the selected month number in SelectedMonth. *@
+        <select class="month-picker" aria-label="Month" @bind="SelectedMonth">
+            @foreach (MonthItem item in Months)
+            {
+                @* Number is the value; Name is the displayed text. *@
+                <option value="@item.Number">@item.Name</option>
+            }
+        </select>
+
+        @* Store the selected year in SelectedYear. *@
+        <select aria-label="Year" @bind="SelectedYear">
+            @foreach (int year in Years)
+            {
+                @* Each year is one option from the Years list. *@
+                <option value="@year">@year</option>
+            }
+        </select>
+    </div>
+    ```
+
+    <div class="summary-grid">
+        <div class="summary-card income-card">
+            <div class="card-accent"></div>
+            <div class="summary-content">
+                <div class="summary-icon income-icon" aria-hidden="true">↗</div>
+                <div>
+                    <div class="summary-title">Total Income</div>
+                    <div class="summary-description">Income received from all sources this month.</div>
+                    <div class="summary-value">—</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="summary-card expense-card">
+            <div class="card-accent"></div>
+            <div class="summary-content">
+                <div class="summary-icon expense-icon" aria-hidden="true">Σ</div>
+                <div>
+                    <div class="summary-title">Total Expenses</div>
+                    <div class="summary-description">All expenses recorded for this month.</div>
+                    <div class="summary-value">-</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="summary-card saving-card">
+            <div class="card-accent"></div>
+            <div class="summary-content">
+                <div class="summary-icon saving-icon" aria-hidden="true">◉</div>
+                <div>
+                    <div class="summary-title">This Month's Savings</div>
+                    <div class="summary-description">Income remaining after expenses.</div>
+                    <div class="summary-value">—</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="summary-card removable-summary-card">
+            <div class="card-accent"></div>
+            <div class="summary-content">
+                <div class="removable-icon" aria-hidden="true">
+                    <div class="minus-icon">−</div>
+                </div>
+                <div>
+                    <div class="summary-title">Removable Expenses</div>
+                    <div class="summary-description">Expenses explicitly marked removable.</div>
+                    <div class="summary-value">-</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="summary-card golden-card">
+            <div class="card-accent"></div>
+            <div class="golden-content">
+                <label for="golden-days" class="summary-title">Golden Days</label>
+                <div class="summary-description">No unnecessary spending. Use what you already have. Enter manually.</div>
+                <input id="golden-days" type="number" class="golden-input" min="0" max="31" />
+            </div>
+        </div>
+    </div>
+
+    <div class="management-grid">
+        <div class="panel income-sources-panel">
+            <div class="panel-accent income-source-accent"></div>
+            <div class="panel-content">
+                <div class="panel-title">Monthly Income</div>
+                <div class="panel-description">Income for the selected month, grouped by source.</div>
+
+                <div class="income-source-list">
+                    <button type="button" class="record-income-button">+ Record Income</button>
+                    <button type="button" class="add-source-button">+ Add Income Source</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel notes-panel">
+            <div class="panel-accent notes-accent"></div>
+            <div class="panel-content">
+                <label for="monthly-note" class="panel-title">My Notes</label>
+                <div class="panel-description">Personal notes for this month.</div>
+                <textarea id="monthly-note" class="notes-box"></textarea>
+            </div>
+        </div>
+    </div>
+
+    @*  <div class="expense-toolbar">
+        <div class="expense-toolbar-title">
+            <strong>Monthly Expenses</strong>
+            <span>@ExpenseRows.Count expense row(s) · @VisibleCategories.Count category(ies)</span>
+        </div>
+        <div class="expense-toolbar-actions">
+            <input class="category-name-input" placeholder="New category name"
+                   aria-label="New expense category" maxlength="60"
+                   @bind="NewCategoryName" @bind:event="oninput" />
+            <button type="button" class="add-category-button" @onclick="AddCategoryAsync"
+                    disabled="@(IsLoadingCategories || IsSavingCategory || string.IsNullOrWhiteSpace(NewCategoryName))">
+                + Add Category
+            </button>
+            <button type="button" class="add-expense-button" @onclick="AddExpenseRow">+ Add Row</button>
+        </div>
+    </div> 
+    
+    @if (!string.IsNullOrWhiteSpace(StatusMessage))
+    {
+        <p class="expense-status" role="status">@StatusMessage</p>
+    }
+
+    @if (IsLoadingCategories)
+    {
+        <p class="expense-status" role="status">Loading expense categories…</p>
+    }*@
+
+    <div class="expense-toolbar-title">
+        <strong>Error Message</strong>
+        <span>@ErrorMessage</span>
+    </div>
+
+    <div class="expense-table-container">
+        <table class="expense-table" aria-label="Monthly expenses" style="--expense-column-count: @VisibleCategories.Count">
+            <thead>
+                <tr>
+                    @foreach (var category in VisibleCategories)
+                    {
+                        <th scope="col" @key="category.Id">
+                            <span>@category.Icon @category.Name</span>
+                        </th>
+                    }
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (ExpenseRow? row in ExpenseRows)
+                {
+                    <tr @key="row.Id">
+                        @foreach (var category in VisibleCategories)
+                        {
+                            InputDictionayByValue.TryAdd((row, category), null);
+
+                            <td @key="category.Id">
+                                <input class="expense-cell-input"
+                                       @ref="@InputByRowAndCategory[(row, category)]"
+                                       @onfocus="e => SetCurrentRowAndCategoryOrder(row, category)"
+                                       step="0.01" min="0" inputmode="decimal"
+                                       @onkeydown="e => Cell_KeyPress(e, row, category)"
+                                       @bind="InputDictionayByValue[(row, category)]"
+                                       @bind:after="() => SaveExpenseCell(row, category)"
+                                       aria-label="@($"{category.Name}, expense row {row.RowOrder}")" />
+                            </td>
+                        }
+                    </tr>
+                }
+            </tbody>
+            <tfoot>
+                <tr>
+                    @foreach (var category in VisibleCategories)
+                    {
+                        <td @key="category.Id"></td>
+                    }
+                </tr>
+            </tfoot>
+        </table>
+        @*    @if (!IsLoadingCategories && VisibleCategories.Count == 0)
+        {
+            <p class="expense-status">No categories found. Add your first category above.</p>
+        } *@
+    </div>
+    @*     <div class="expense-grand-total">
+        <span>Grand Total</span>
+        <strong>@FormatAmount(TotalExpenses)</strong>
+    </div>  *@
+</div>

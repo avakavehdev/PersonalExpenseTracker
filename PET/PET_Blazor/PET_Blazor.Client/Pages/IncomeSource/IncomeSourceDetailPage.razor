@@ -1,0 +1,45 @@
+﻿@page "/IncomeSourceDetailPage"
+@using Microsoft.AspNetCore.Components.Forms
+@using PET_Data.Interface
+@inject NavigationManager Navi
+@inject IIncomeSourceRepository restIncomeSourceRepo
+
+<div class="income-source-page">
+    <div class="income-source-card">
+        <EditForm Model="@incomeSource" OnValidSubmit="@SaveIncomeSource">
+            <div class="income-source-content">
+                <h1 class="income-source-title">Income Source</h1>
+
+                <div class="income-source-field">
+                    <label for="source-name">Name</label>
+                    <InputText id="source-name"
+                               class="income-source-input"
+                               maxlength="100"
+                               @bind-Value="incomeSource.Name" />
+                </div>
+
+                <div class="income-source-field income-source-sort">
+                    <label for="source-sort-order">Sort Order</label>
+                    <InputNumber id="source-sort-order"
+                                 class="income-source-input"
+                                 @bind-Value="incomeSource.SortOrder" />
+                </div>
+
+                <label class="income-source-active">
+                    <InputCheckbox class="income-source-checkbox"
+                                   @bind-Value="incomeSource.IsActive" />
+                    Active
+                </label>
+
+                @if (!string.IsNullOrWhiteSpace(errorMessage))
+                {
+                    <p class="income-source-status" role="alert">@errorMessage</p>
+                }
+
+                <div class="income-source-actions">
+                    <button type="submit" class="income-source-save">Save</button>
+                </div>
+            </div>
+        </EditForm>
+    </div>
+</div>

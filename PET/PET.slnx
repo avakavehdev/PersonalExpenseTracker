@@ -1,0 +1,11 @@
+<Solution>
+  <Project Path="PET/PET_WPF.csproj">
+    <BuildDependency Project="PET_Core/PET_Core.csproj" />
+    <BuildDependency Project="PET_Data/PET_Data.csproj" />
+  </Project>
+  <Project Path="PET_API/PET_API.csproj" Id="02e32058-aeef-4c9b-937f-27bf257f17b2" />
+  <Project Path="PET_Blazor/PET_Blazor.Client/PET_Blazor.Client.csproj" Id="fcb6b122-6716-4bbd-a4ba-739130efc075" />
+  <Project Path="PET_Blazor/PET_Blazor/PET_Blazor.csproj" Id="c22db07f-d270-41ac-9463-6166f766a60d" />
+  <Project Path="PET_Core/PET_Core.csproj" Id="e4087f3d-6f0b-4906-b143-385d9d168750" />
+  <Project Path="PET_Data/PET_Data.csproj" Id="45a36e6c-01a0-4c65-a63d-f18d697ec292" />
+</Solution>
